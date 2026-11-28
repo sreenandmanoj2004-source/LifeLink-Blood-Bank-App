@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink | Emergency & Blood Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">❤️ LifeLink</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav id="navMenu">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('dashboard')">My Profile</a>
+        <a href="#" onclick="showPage('sos')">Emergency SOS</a>
+        <a href="#" onclick="showPage('donors')">Find Donors</a>
+        <a href="#" onclick="showPage('volunteers')">Volunteers</a>
+        <button id="authNavButton" class="nav-button" onclick="showPage('auth')">Login / Register</button>
+        <button id="logoutButton" class="nav-button hidden" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <section id="home" class="page hero">
+        <div class="hero-content">
+            <span class="tag">Together, We Save Lives</span>
+            <h1>Help is closer<br>than you think.</h1>
+            <p>Connect with nearby blood donors, volunteers, and emergency support when every second matters.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="showPage('sos')">Request Emergency Help</button>
+                <button class="btn btn-secondary" onclick="showPage('donors')">Find Blood Donors</button>
+            </div>
+            <div class="feature-row">
+                <div class="feature-card"><span>🩸</span><strong>Blood Network</strong><small>Find potential donors</small></div>
+                <div class="feature-card"><span>🚨</span><strong>Emergency SOS</strong><small>Prepare an alert</small></div>
+                <div class="feature-card"><span>🤝</span><strong>Local Volunteers</strong><small>Build a support network</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="auth" class="page hidden section">
+        <div class="panel auth-panel">
+            <h2>Welcome to LifeLink</h2>
+            <p class="muted">Join your local emergency support network.</p>
+
+            <div class="tab-row">
+                <button class="tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+                <button class="tab" id="registerTab" onclick="switchAuth('register')">Register</button>
+            </div>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+
+                <label for="loginPassword">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    <button type="button" class="show-password" onclick="togglePassword('loginPassword', this)">Show</button>
+                </div>
+                <button class="btn btn-primary full-width" type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" class="hidden">
+                <label for="regName">Full name</label>
+                <input id="regName" type="text" placeholder="Your full name" required>
+
+                <label for="regEmail">Email address</label>
+                <input id="regEmail" type="email" placeholder="you@example.com" required>
+
+                <label for="regPhone">Phone number</label>
+                <input id="regPhone" type="tel" placeholder="Your phone number" required>
+
+                <label for="regPassword">Create password</label>
+                <div class="password-wrap">
+                    <input id="regPassword" type="password" placeholder="Create a strong password" required>
+                    <button type="button" class="show-password" onclick="togglePassword('regPassword', this)">Show</button>
+                </div>
+
+                <div class="password-rules">
+                    <small>Password must contain:</small>
+                    <span id="ruleLength">○ At least 8 characters</span>
+                    <span id="ruleUpper">○ One uppercase letter</span>
+                    <span id="ruleLower">○ One lowercase letter</span>
+                    <span id="ruleNumber">○ One number</span>
+                    <span id="ruleSpecial">○ One special character</span>
+                </div>
+
+                <label for="regBlood">Blood group</label>
+                <select id="regBlood" required>
+                    <option value="">Select blood group</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                </select>
+
+                <label class="check-label">
+                    <input type="checkbox" id="regDonor">
+                    I am willing to donate blood
+                </label>
+
+                <button class="btn btn-primary full-width" type="submit">Create Account</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard" class="page hidden section">
+        <div class="section-heading">
+            <span class="tag">Your Account</span>
+            <h2>My Profile</h2>
+            <p>Manage your contact details and donor preferences.</p>
+        </div>
+
+        <div class="panel profile-panel">
+            <div class="profile-summary">
+                <img id="profileImage" class="profile-image" alt="Profile picture"
+                     src="https://placehold.co/120x120/e0e7ff/4338ca?text=Profile">
+                <div>
+                    <h3 id="profileName">Your Name</h3>
+                    <p id="profileEmail" class="muted"></p>
+                    <span id="profileBlood" class="blood-badge">Blood group: —</span>
+                    <p id="profileDonor" class="muted"></p>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="editProfileButton" onclick="editProfile()">Edit Profile</button>
+
+            <form id="profileForm" class="hidden">
+                <label for="editName">Full name</label>
+                <input id="editName" required>
+
+                <label for="editPhone">Phone number</label>
+                <input id="editPhone" type="tel" required>
+
+                <label for="editBlood">Blood group</label>
+                <select id="editBlood" required>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                </select>
+
+                <label for="editPhoto">Profile picture (PNG, JPG, WebP; max 2 MB)</label>
+                <input id="editPhoto" type="file" accept="image/png,image/jpeg,image/webp">
+                <img id="photoPreview" class="photo-preview hidden" alt="Selected profile preview">
+
+                <label class="check-label">
+                    <input id="editDonor" type="checkbox">
+                    Available to donate blood
+                </label>
+
+                <div class="button-row">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="sos" class="page hidden section">
+        <div class="section-heading">
+            <span class="tag">Emergency Support</span>
+            <h2>Emergency SOS</h2>
+            <p>Prepare an emergency message with your details and location.</p>
+        </div>
+
+        <div class="panel">
+            <div class="warning-box">⚠️ LifeLink is a demo. It does not automatically contact emergency services or nearby users.</div>
+
+            <form id="sosForm">
+                <label for="sosType">Emergency type</label>
+                <select id="sosType" required>
+                    <option value="">Select emergency type</option>
+                    <option>Blood Required</option>
+                    <option>Medical Emergency</option>
+                    <option>Road Accident</option>
+                    <option>Natural Disaster</option>
+                    <option>Other Emergency</option>
+                </select>
+
+                <label for="sosDetails">Emergency details</label>
+                <textarea id="sosDetails" rows="4" placeholder="Describe the help needed..." required></textarea>
+
+                <label for="sosContact">Contact number</label>
+                <input id="sosContact" type="tel" placeholder="Your contact number" required>
+
+                <button type="button" class="btn btn-secondary" onclick="getLocation()">📍 Add My Location</button>
+                <p id="locationStatus" class="muted">Location has not been added.</p>
+
+                <button type="submit" class="btn btn-danger full-width">Prepare SOS Message</button>
+            </form>
+
+            <div id="sosResult" class="result-box hidden">
+                <h3>SOS Message Preview</h3>
+                <pre id="sosMessage"></pre>
+                <div class="button-row">
+                    <button class="btn btn-primary" onclick="copySOS()">Copy Message</button>
+                    <a class="btn btn-danger" href="tel:112">Call Emergency Number (112)</a>
+                </div>
+                <p class="muted">For a real emergency in India, call 112 directly. Do not rely on this demo to dispatch assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="donors" class="page hidden section">
+        <div class="section-heading">
+            <span class="tag">Blood Donation</span>
+            <h2>Find Blood Donors</h2>
+            <p>Search the sample donor directory by blood group.</p>
+        </div>
+
+        <div class="panel">
+            <label for="bloodFilter">Blood group</label>
+            <select id="bloodFilter">
+                <option value="">All blood groups</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select>
+            <label for="donorSearch">Search by name or area</label>
+            <input id="donorSearch" placeholder="Enter name or area">
+            <div id="donorList" class="card-grid"></div>
+            <p class="muted">Sample entries are fictional. Verify donor availability and medical suitability independently.</p>
+        </div>
+    </section>
+
+    <section id="volunteers" class="page hidden section">
+        <div class="section-heading">
+            <span class="tag">Community Support</span>
+            <h2>Become a Volunteer</h2>
+            <p>Register your interest in supporting your local community.</p>
+        </div>
+
+        <div class="panel">
+            <form id="volunteerForm">
+                <label for="volName">Full name</label>
+                <input id="volName" required>
+
+                <label for="volPhone">Contact number</label>
+                <input id="volPhone" type="tel" required>
+
+                <label for="volArea">Area / locality</label>
+                <input id="volArea" required>
+
+                <label for="volHelp">Preferred support</label>
+                <select id="volHelp" required>
+                    <option value="">Choose an option</option>
+                    <option>Blood donation support</option>
+                    <option>Medical assistance</option>
+                    <option>Disaster relief</option>
+                    <option>Transport assistance</option>
+                    <option>General volunteering</option>
+                </select>
+
+                <button class="btn btn-primary full-width" type="submit">Register as Volunteer</button>
+            </form>
+
+            <h3 class="subheading">Registered Volunteers (this session)</h3>
+            <div id="volunteerList" class="card-grid"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>❤️ LifeLink — Connecting people when help matters most.</p>
+    <small>Student project demonstration. Not a substitute for official emergency services.</small>
+</footer>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
